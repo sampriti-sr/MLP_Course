@@ -34,6 +34,14 @@ mkdocs serve
 ```
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your web browser. Any edits you make to the `.md` files in `docs/` will automatically refresh the browser in real time!
 
+### 4. Standalone Preview of the Interactive SVM Learning Module
+If you want to launch the **SVM Interactive Learning Module** directly without installing MkDocs:
+```bash
+cd docs/modules/svm-classification
+python3 -m http.server 8080
+```
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). It uses zero backend dependencies—the 2D SMO playground runs locally in JavaScript, and the Python coding labs run directly in the browser via Pyodide (`scikit-learn` + `numpy`).
+
 ---
 
 ## 🌐 Deploying to GitHub Pages (Free Hosting)
@@ -65,6 +73,15 @@ MLP_Course/
 ├── README.md                       # Instructor & student guide
 └── docs/                           # Markdown content files
     ├── index.md                    # Course portal homepage
+    ├── modules/
+    │   ├── svm-week.md             # MkDocs launcher page for SVM interactive week
+    │   └── svm-classification/     # Standalone interactive SVM web app (GitHub Pages ready)
+    │       ├── index.html
+    │       ├── styles.css
+    │       ├── svm-engine.js       # 2D SMO dual SVM solver
+    │       ├── pyodide-runner.js   # In-browser Python + scikit-learn runner
+    │       ├── modules-data.js     # 6-module curriculum, quizzes, practice labs
+    │       └── app.js              # Interactive widgets, progress & UI controller
     ├── getting-started/
     │   ├── environment-setup.md    # venv, conda, VS Code, health-check script
     │   └── quickstart-cheatsheet.md# 1-page survival cheatsheet & golden rules

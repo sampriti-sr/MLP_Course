@@ -26,6 +26,10 @@ flowchart LR
 
 <div class="grid-cards">
   <div class="card">
+    <h3><a href="modules/svm-classification/index.html">Interactive Module: SVMs in scikit-learn</a></h3>
+    <p>Live 2D SVM margin &amp; kernel playground, MNIST confusion matrix explorer, instructor discussion prompts, and runnable in-browser Python labs.</p>
+  </div>
+  <div class="card">
     <h3><a href="lifecycle/01-problem-framing/">🔁 The ML Lifecycle (new)</a></h3>
     <p>One real project, start to finish: framing, validation, cleaning, splitting, baselines, features, modelling, tuning, fairness, serving, monitoring and reproducibility, on real retail data with every claim checked in code.</p>
   </div>

@@ -93,6 +93,8 @@ plugins:
 
 nav:
   - Home: index.md
+  - Weekly Interactive Modules:
+      - SVM Classification (Interactive): modules/svm-week.md
   - Getting Started:
       - How to Use This Site: getting-started/how-to-use.md
       - Learning Path: getting-started/learning-path.md
