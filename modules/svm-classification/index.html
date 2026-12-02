@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Vector Machines in scikit-learn — Interactive Learning Module</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+      },
+      options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="instructor-mode">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn menu-toggle" id="menuToggleBtn" aria-label="Toggle module menu">
+        &#9776; Modules
+      </button>
+      <div class="brand-mark">
+        <span class="brand-badge">MLP · Week Module</span>
+        <span class="brand-title">Support Vector Machines in scikit-learn</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="py-status-pill" title="Browser Python runtime powered by Pyodide">
+        <span class="status-dot" id="pyStatusDot"></span>
+        <span class="py-status-text" id="pyStatusText">Python: On-demand</span>
+      </div>
+      <button type="button" class="icon-btn active" id="instructorToggleBtn" title="Toggle live teaching prompts and misconceptions">
+        Instructor Mode: ON
+      </button>
+      <button type="button" class="icon-btn" id="cheatsheetBtn">Cheatsheet</button>
+      <button type="button" class="icon-btn" id="themeToggleBtn">Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Module Navigation">
+      <div class="sidebar-header">
+        <div class="progress-label-row">
+          <span>Module Progress</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-footer">
+        <a href="../../" style="font-weight:600;">&larr; Back to MLP Course Portal</a>
+        <button type="button" class="btn btn-sm" id="resetProgressBtn">Reset Local Progress</button>
+      </div>
+    </aside>
+
+    <!-- Main Learning Content -->
+    <main class="main-content">
+      <div class="content-container" id="moduleContainer"></div>
+    </main>
+  </div>
+
+  <!-- Quick-Reference Cheatsheet Modal -->
+  <div class="modal-backdrop" id="cheatsheetModal" role="dialog" aria-modal="true" aria-labelledby="cheatsheetTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <strong id="cheatsheetTitle">SVM in scikit-learn — Quick Reference Cheatsheet</strong>
+        <button type="button" class="btn btn-sm" id="closeCheatsheetBtn">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-wrap" style="margin-top:0;">
+          <table class="data-table">
+            <thead>
+              <tr><th>Class / Attribute</th><th>Key Behavior</th><th>Defaults &amp; Rules</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>SVC</code></td>
+                <td><code>libsvm</code>; supports kernels + <code>C</code> (inverse reg.)</td>
+                <td><code>C=1.0</code>, <code>kernel='rbf'</code>, <code>gamma='scale'</code>, OvO multi-class</td>
+              </tr>
+              <tr>
+                <td><code>NuSVC</code></td>
+                <td><code>libsvm</code>; replaces <code>C</code> with <code>nu &isin; (0, 1]</code></td>
+                <td><code>nu=0.5</code> (upper bound on margin errors, lower bound on SVs)</td>
+              </tr>
+              <tr>
+                <td><code>LinearSVC</code></td>
+                <td><code>liblinear</code>; linear only, fastest for large N</td>
+                <td><code>penalty='l2'</code>, <code>loss='squared_hinge'</code>; <strong>no</strong> <code>l1 + hinge</code>; set <code>dual=False</code> if <code>n_samples &gt; n_features</code></td>
+              </tr>
+              <tr>
+                <td><code>gamma</code></td>
+                <td>Kernel width for <code>rbf</code>, <code>poly</code>, <code>sigmoid</code></td>
+                <td><code>'scale'</code> = <code>1 / (n_features * X.var())</code>; <code>'auto'</code> = <code>1 / n_features</code></td>
+              </tr>
+              <tr>
+                <td>Support Vectors</td>
+                <td>Fitted attributes on <code>SVC</code> / <code>NuSVC</code></td>
+                <td><code>support_</code> (indices), <code>support_vectors_</code> (vectors), <code>n_support_</code> (per class)</td>
+              </tr>
+              <tr>
+                <td><code>GridSearchCV</code></td>
+                <td>Log-space sweep over <code>C</code> &amp; <code>gamma</code></td>
+                <td>Wrap scaler + SVC in <code>Pipeline</code>; use <code>step__param</code> keys</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./svm-engine.js"></script>
+  <script src="./pyodide-runner.js"></script>
+  <script src="./modules-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
